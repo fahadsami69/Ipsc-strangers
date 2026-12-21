@@ -1,1 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IPSC STRANGERS</title>
+  <style>
+    /* Reset and base */
+    body, html {
+      margin: 0; padding: 0; height: 100%;
+      background-color: #0a142e; /* dark midnight-blue */
+      color: #b0c8ff; /* softer electric blue */
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
 
+    a {
+      color: #5599ff;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: rgba(10, 20, 46, 0.85);
+      backdrop-filter: saturate(180%) blur(12px);
+      box-shadow: 0 1px 6px rgba(10,20,46,0.5);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .wordmark {
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: 0.1em;
+      color: #5599ff;
+      user-select: none;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      font-weight: 500;
+      font-size: 1rem;
+    }
+    nav a {
+      color: #80aaff;
+    }
+
+    .menu-dot {
+      width: 4px;
+      height: 4px;
+      background-color: #5599ff;
+      border-radius: 50%;
+      margin-left: 4px;
+    }
+    .menu-three-dots {
+      display: flex;
+      gap: 4px;
+      cursor: pointer;
+      align-items: center;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem 1rem;
+      text-align: center;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      color: #699cff;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    p.description {
+      font-size: 1.15rem;
+      color: #a8bbe2;
+      margin-bottom: 3rem;
+      line-height: 1.5;
+    }
+
+    button.primary {
+      background: linear-gradient(135deg, #3c6fcf, #5599ff);
+      border: none;
+      padding: 1rem 2.5rem;
+      color: white;
+      font-size: 1.25rem;
+      font-weight: 600;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(85,153,255,0.5);
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    button.primary:hover, button.primary:focus {
+      background: linear-gradient(135deg, #2b54a0, #3c6fcf);
+      box-shadow: 0 8px 25px rgba(85,153,255,0.7);
+      outline: none;
+    }
+    button.primary:active {
+      background: linear-gradient(135deg, #2a4f8f, #3363be);
+      box-shadow: 0 5px 15px rgba(85,153,255,0.7);
+      transform: translateY(1px);
+    }
+
+    /* Animated subtle highlight bar */
+    button.primary::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -75%;
+      width: 50%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.25);
+      transform: skewX(-20deg);
+      animation: slide 2.5s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes slide {
+      0% { left: -75%; }
+      100% { left: 125%; }
+    }
+
+    /* Online status */
+    .online-status {
+      margin-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      color: #5fff8a;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+    }
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      background-color: #5fff8a;
+      border-radius: 50%;
+      margin-right: 0.5rem;
+      box-shadow: 0 0 8px #5fff8a;
+    }
+
+    footer {
+      font-size: 0.8rem;
+      color: #607ea3;
+      background: rgba(10, 20, 46, 0.7);
+      backdrop-filter: saturate(180%) blur(12px);
+      padding: 1.2rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem 2rem;
+      user-select: none;
+    }
+    footer a {
+      color: #789cff;
+    }
+    footer .credit {
+      flex-basis: 100%;
+      text-align: center;
+      margin-top: 0.5rem;
+      letter-spacing: 0.04em;
+    }
+
+    /* Responsive for small mobile */
+    @media (max-width: 400px) {
+      main {
+        max-width: 100%;
+        padding: 1.5rem 1rem;
+      }
+      h1 {
+        font-size: 2rem;
+      }
+      button.primary {
+        width: 100%;
+        padding: 1rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wordmark">IPSC STRANGERS</div>
+    <nav>
+      <a href="about.html" aria-label="About Us">About</a>
+      <a href="rules.html" aria-label="Community Rules">Rules</a>
+      <div class="menu-three-dots" aria-haspopup="true" aria-label="More options" tabindex="0">
+        <div class="menu-dot"></div>
+        <div class="menu-dot"></div>
+        <div class="menu-dot"></div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Somewhere between strangers.</h1>
+    <p class="description">
+      Start anonymous conversations safely and connect with fellow students from Ispahani Public School & College.
+    </p>
+    <button class="primary" id="startChatBtn" aria-label="Start Chatting">Start Chatting</button>
+    <div class="online-status" id="onlineStatus" aria-live="polite" style="display:none;">
+      <span class="status-dot"></span> Online
+    </div>
+  </main>
+
+  <footer>
+    <a href="about.html">About Us</a>
+    <a href="rules.html">Community Rules</a>
+    <a href="terms.html">Terms &amp; Conditions</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="contact.html">Contact</a>
+    <div class="credit">Developed by Fahad. Instagram: <a href="https://instagram.com/whoevenfahad" target="_blank" rel="noopener">@whoevenfahad</a></div>
+  </footer>
+
+  <script>
+    // For now, show online status as connected after a delay - real backend will update later.
+    document.addEventListener('DOMContentLoaded', () => {
+      const onlineStatus = document.getElementById('onlineStatus');
+      setTimeout(() => {
+        onlineStatus.style.display = 'flex';
+      }, 1500);
+
+      // Start Chat button action: go to chat.html
+      document.getElementById('startChatBtn').addEventListener('click', () => {
+        window.location.href = 'chat.html';
+      });
+
+      // Accessibility: handle keyboard on three-dot menu (no real menu yet)
+      const menu = document.querySelector('.menu-three-dots');
+      menu.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          alert('More options coming soon!');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
